@@ -1,56 +1,49 @@
-import { useEffect } from "react";
-import "@/App.css";
+import "@/index.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { Toaster } from "sonner";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
+import Home from "@/pages/Home";
+import Branch from "@/pages/Branch";
+import Branches from "@/pages/Branches";
+import Games from "@/pages/Games";
+import Packages from "@/pages/Packages";
+import Offers from "@/pages/Offers";
+import Gallery from "@/pages/Gallery";
+import Upcoming from "@/pages/Upcoming";
+import Franchise from "@/pages/Franchise";
+import Career from "@/pages/Career";
+import Contact from "@/pages/Contact";
+import Booking from "@/pages/Booking";
 
 function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
-  );
+    return (
+        <div className="App min-h-screen bg-brand-ink text-white">
+            <BrowserRouter>
+                <Navbar />
+                <main>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/branches" element={<Branches />} />
+                        <Route path="/branches/:slug" element={<Branch />} />
+                        <Route path="/games" element={<Games />} />
+                        <Route path="/packages" element={<Packages />} />
+                        <Route path="/offers" element={<Offers />} />
+                        <Route path="/gallery" element={<Gallery />} />
+                        <Route path="/upcoming-stores" element={<Upcoming />} />
+                        <Route path="/franchise" element={<Franchise />} />
+                        <Route path="/careers" element={<Career />} />
+                        <Route path="/contact" element={<Contact />} />
+                        <Route path="/booking" element={<Booking />} />
+                    </Routes>
+                </main>
+                <Footer />
+                <WhatsAppFloat />
+                <Toaster position="top-right" theme="dark" richColors />
+            </BrowserRouter>
+        </div>
+    );
 }
 
 export default App;
