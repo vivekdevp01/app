@@ -1,44 +1,43 @@
-# Game On India — PRD
+# Game On India — PRD (updated)
 
 ## Original Problem Statement
-Premium, modern, responsive, SEO-optimized website for Game On India, a fast-growing Family Entertainment Center (FEC) brand in India with branches in Jalandhar, Amritsar, Zirakpur, and Pune. Scalable to unlimited future branches. Design comparable to Dave & Buster's, Timezone, Main Event, Fun City. Includes Home, Branch pages, Games, Packages, Offers, Gallery, Upcoming Stores, Franchise, Careers, Contact, Booking, Admin Panel, WhatsApp integration, Google Reviews/Maps, Membership & Loyalty.
+Premium responsive website for Game On India, a fast-growing Family Entertainment Center brand with branches in Jalandhar, Amritsar, Zirakpur, Pune. Scalable to unlimited future branches. Includes marketing site + booking + admin CMS.
 
-## User Choices (locked)
-- Admin auth: JWT-based custom auth (Phase 2)
-- Integrations: WhatsApp = wa.me deep links; Google Maps = iframe embed; Email/WhatsApp booking confirmations = DEFERRED to Phase 2 (currently DB-only)
-- Content: agent-generated demo content
-- Scope Phase 1: Marketing site + booking + enquiries (Admin panel = Phase 2)
+## User Choices
+- Admin auth: JWT-based (username=Gameonindia, password=Alok@1984)
+- WhatsApp: wa.me deep links; Google Maps: iframe embed
+- Booking confirmation: DB-only (real email/WA deferred)
+- Content: MongoDB-backed, editable via Admin CMS
 
 ## Architecture
-- Backend: FastAPI + MongoDB (motor). All routes under /api. Static content served from Python constants (BRANCHES, GAMES, PACKAGES, OFFERS, UPCOMING_STORES, TESTIMONIALS, FAQS). User submissions persisted to Mongo.
-- Frontend: React 19 + React Router 7 + Tailwind + shadcn (available) + framer/lucide/sonner. Dark theme, Unbounded + Manrope fonts, neon magenta/cyan/lime palette.
-- Deployment ready — passed deployment_agent health check.
+- Backend: FastAPI + MongoDB (motor). All routes under /api. Content collections seeded on startup from Python constants (branches, games, offers, card_offers, upcoming_stores, testimonials, contact_info). Generic /api/admin/{collection} CRUD protected by Bearer JWT.
+- Frontend: React 19 + React Router 7 + Tailwind + shadcn + lucide + sonner. Dark neon theme (Unbounded/Manrope fonts, magenta/cyan/lime).
+- Auth: /api/admin/login → JWT (7d) → localStorage `goi_admin_token` → axios interceptor attaches Bearer header.
+- Deployment: /health probe on root. All checks green.
 
-## What's Been Implemented (Phase 1 – Feb 2026)
-- Home: Hero + Marquee + Why-Choose-Us + Featured Games (bento) + Packages preview + Branch locator (live open/closed) + Offers + Testimonials + Upcoming stores + CTA + Footer
-- Branches list + per-branch page (/branches/:slug) with tabs (Overview/Games/Gallery/Offers/Reviews/FAQs), embedded Google Maps, one-click directions, WhatsApp deep link, live status
-- Games (filterable by category)
-- Party Packages (Silver / Gold / Platinum / Custom)
-- Offers (filter by branch)
-- Gallery (masonry across branches)
-- Upcoming Stores (progress bars + Notify me form)
-- Franchise page (info + enquiry form + FAQs)
-- Careers (openings + application form)
-- Contact page (form + HQ details + map)
-- Booking page (full form + success confirmation with booking ID)
-- Floating WhatsApp button
-- Newsletter signup (footer)
-- Backend endpoints: GET /branches, /branches/{slug}, /games, /packages, /offers, /upcoming-stores, /testimonials · POST /bookings, /franchise-enquiries, /careers, /contact, /notify-me, /newsletter
+## What's Been Implemented
+### Phase 1 (marketing site, Feb 2026)
+- Home, Branches list, per-branch page, Games, Offers, Gallery, Upcoming, Franchise, Careers, Contact, Booking, floating WhatsApp, newsletter, submissions to Mongo.
 
-## Phase 2 Backlog (Prioritized)
-- P0: Admin panel — dashboard for bookings, franchise, career, contact submissions; content management for branches/games/packages/offers/upcoming/gallery
-- P0: Real email confirmation (Resend/SendGrid) on booking + admin notification email
-- P1: Real Google Reviews integration (Google Places API)
-- P1: Instagram feed real integration
-- P1: Membership & Loyalty module (digital membership, reward points, gift cards, referral)
-- P2: Live news/events page
+### Phase 2 update (current)
+- Branch contact details refreshed (Jalandhar/Amritsar/Zirakpur/Pune addresses, phones, emails)
+- WhatsApp float now uses branch/global whatsapp_number (default 917710661100)
+- Party Packages removed (page + preview + nav link; /packages redirects to /booking)
+- Card Offers per branch (Overview tab → new "Card Offers" tab). Recharge tiers: ₹500→500pts, ₹1000→1000pts, ₹2000→2500pts, ₹5000→7000pts
+- Homepage reordered: Hero + branch chips → Marquee → Upcoming Branches → Games Gallery → Reviews → CTA
+- New logo (colorful GAME ON! INDIA) used in Navbar, Footer, Admin
+- Admin CMS at /admin/login → /admin dashboard. Sidebar tabs: Branches | Card Offers | Offers | Upcoming Stores | Reviews | Games | Global Info & SEO | Submissions
+- CMS supports create/edit/delete per collection, single-doc contact_info editor, and read-only submissions viewer
+
+## Phase 3 Backlog (Prioritized)
+- P1: Real email confirmation (Resend/SendGrid) on booking + admin notification
+- P1: Editable hero banner slides (images + text)
+- P1: Per-page free-text content blocks (Franchise/Career/Contact page body)
+- P2: Google Reviews API integration
+- P2: Instagram feed real integration
+- P2: Membership & Loyalty module (digital membership, reward points, gift cards, referral)
 - P2: Resume file upload via object storage
-- P2: WhatsApp Business API auto-confirmation
+- P3: WhatsApp Business API auto-confirmation
 
 ## Test Credentials
-None (no auth in Phase 1)
+See /app/memory/test_credentials.md
