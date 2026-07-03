@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Sparkles, Trophy, Users, Clock, MapPin, Star, ChevronRight, Play, Gift, PartyPopper, Zap } from "lucide-react";
-import { fetchBranches, fetchGames, fetchPackages, fetchOffers, fetchTestimonials, fetchUpcoming } from "@/lib/api";
+import { ArrowUpRight, Sparkles, Trophy, Users, Clock, MapPin, Star, ChevronRight, Play, Gift, PartyPopper, Zap } from "lucide-react";import { fetchBranches, fetchGames, fetchPackages, fetchOffers, fetchTestimonials, fetchUpcoming } from "@/lib/api";
 
 const HERO_IMG = "https://images.unsplash.com/photo-1558271697-dd9f331ca8b3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1920";
 
@@ -58,6 +57,39 @@ export default function Home() {
                             <Link to="/games" data-testid="hero-view-games-btn" className="goi-btn-outline">
                                 <Play className="w-4 h-4" /> Explore Games
                             </Link>
+                        </div>
+
+                        {/* HERO BRANCH QUICK-SELECT */}
+                        <div className="mt-10 goi-glass rounded-2xl p-5 max-w-3xl" data-testid="hero-branch-selector">
+                            <div className="flex items-center gap-2 mb-3">
+                                <MapPin className="w-4 h-4 text-brand-cyan" />
+                                <span className="text-[11px] tracking-widest uppercase text-brand-cyan font-bold">Find your nearest branch</span>
+                            </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                {["jalandhar", "amritsar", "zirakpur", "pune"].map((slug) => {
+                                    const b = branches.find((x) => x.slug === slug);
+                                    const open = b ? isOpenNow(b.timings.open, b.timings.close) : false;
+                                    return (
+                                        <Link
+                                            key={slug}
+                                            to={`/branches/${slug}`}
+                                            data-testid={`hero-branch-${slug}`}
+                                            className="group flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-brand-magenta hover:bg-brand-magenta/10 transition"
+                                        >
+                                            <div className="text-left">
+                                                <div className="font-display font-bold text-sm text-white group-hover:text-brand-magenta">
+                                                    {slug.charAt(0).toUpperCase() + slug.slice(1)}
+                                                </div>
+                                                <div className="flex items-center gap-1 mt-0.5">
+                                                    <span className={`w-1.5 h-1.5 rounded-full ${open ? "bg-brand-lime" : "bg-red-400"} animate-pulse`}></span>
+                                                    <span className={`text-[10px] tracking-widest uppercase font-bold ${open ? "text-brand-lime" : "text-red-400"}`}>{open ? "Open" : "Closed"}</span>
+                                                </div>
+                                            </div>
+                                            <ArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-brand-magenta" />
+                                        </Link>
+                                    );
+                                })}
+                            </div>
                         </div>
 
                         <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">

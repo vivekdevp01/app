@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X, Zap, MapPin, ChevronDown } from "lucide-react";
 
 const links = [
     { to: "/", label: "Home" },
-    { to: "/branches", label: "Branches" },
     { to: "/games", label: "Games" },
     { to: "/packages", label: "Packages" },
     { to: "/offers", label: "Offers" },
@@ -12,10 +11,19 @@ const links = [
     { to: "/contact", label: "Contact" },
 ];
 
+const BRANCHES = [
+    { slug: "jalandhar", city: "Jalandhar", state: "Punjab" },
+    { slug: "amritsar", city: "Amritsar", state: "Punjab" },
+    { slug: "zirakpur", city: "Zirakpur", state: "Punjab" },
+    { slug: "pune", city: "Pune", state: "Maharashtra" },
+];
+
 export default function Navbar() {
     const [open, setOpen] = useState(false);
+    const [branchOpen, setBranchOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
+    const branchRef = useRef(null);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
@@ -23,7 +31,18 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    useEffect(() => setOpen(false), [location.pathname]);
+    useEffect(() => {
+        setOpen(false);
+        setBranchOpen(false);
+    }, [location.pathname]);
+
+    useEffect(() => {
+        const onClick = (e) => {
+            if (branchRef.current && !branchRef.current.contains(e.target)) setBranchOpen(false);
+        };
+        document.addEventListener("mousedown", onClick);
+        return () => document.removeEventListener("mousedown", onClick);
+    }, []);
 
     return (
         <header
@@ -62,7 +81,49 @@ export default function Navbar() {
                     ))}
                 </nav>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
+                    <div ref={branchRef} className="relative hidden md:block">
+                        <button
+                            data-testid="navbar-find-branch-btn"
+                            onClick={() => setBranchOpen(!branchOpen)}
+                            className="flex items-center gap-2 px-4 py-2 rounded-full border border-brand-cyan/40 text-brand-cyan hover:bg-brand-cyan/10 transition text-sm font-semibold"
+                            aria-expanded={branchOpen}
+                            aria-haspopup="true"
+                        >
+                            <MapPin className="w-4 h-4" />
+                            <span>Find Branch</span>
+                            <ChevronDown className={`w-3.5 h-3.5 transition ${branchOpen ? "rotate-180" : ""}`} />
+                        </button>
+                        {branchOpen && (
+                            <div className="absolute right-0 top-full mt-2 w-64 goi-glass rounded-2xl overflow-hidden shadow-2xl shadow-black/60 border border-white/10" data-testid="navbar-branch-dropdown">
+                                <div className="px-4 py-3 border-b border-white/10 text-[11px] tracking-widest uppercase text-white/50">
+                                    Our Branches
+                                </div>
+                                {BRANCHES.map((b) => (
+                                    <Link
+                                        key={b.slug}
+                                        to={`/branches/${b.slug}`}
+                                        data-testid={`navbar-branch-option-${b.slug}`}
+                                        className="flex items-center justify-between px-4 py-3 hover:bg-white/5 transition group"
+                                    >
+                                        <div>
+                                            <div className="font-semibold text-sm text-white group-hover:text-brand-magenta">{b.city}</div>
+                                            <div className="text-xs text-white/50">{b.state}</div>
+                                        </div>
+                                        <MapPin className="w-4 h-4 text-white/40 group-hover:text-brand-magenta" />
+                                    </Link>
+                                ))}
+                                <Link
+                                    to="/branches"
+                                    data-testid="navbar-view-all-branches"
+                                    className="block px-4 py-3 text-center text-xs tracking-widest uppercase text-brand-cyan hover:bg-brand-cyan/10 border-t border-white/10 font-bold"
+                                >
+                                    View All Branches
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+
                     <Link
                         to="/booking"
                         data-testid="navbar-book-now-btn"
