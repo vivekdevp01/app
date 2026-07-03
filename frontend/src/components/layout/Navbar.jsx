@@ -145,6 +145,21 @@ export default function Navbar() {
             {open && (
                 <div className="lg:hidden goi-glass border-t border-white/10">
                     <nav className="px-6 py-6 flex flex-col gap-1">
+                        <div className="px-1 pb-2 text-[11px] tracking-widest uppercase text-brand-cyan font-bold flex items-center gap-2">
+                            <MapPin className="w-3.5 h-3.5" /> Find Your Branch
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 mb-4">
+                            {BRANCHES.map((b) => (
+                                <Link
+                                    key={b.slug}
+                                    to={`/branches/${b.slug}`}
+                                    data-testid={`mobile-branch-${b.slug}`}
+                                    className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-white/10 bg-white/5 hover:border-brand-magenta hover:text-brand-magenta text-sm font-semibold"
+                                >
+                                    <MapPin className="w-4 h-4" />{b.city}
+                                </Link>
+                            ))}
+                        </div>
                         {links.map((l) => (
                             <NavLink
                                 key={l.to}
