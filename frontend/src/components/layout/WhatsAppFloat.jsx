@@ -1,7 +1,12 @@
 import { MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { fetchContactInfo } from "@/lib/api";
 
 export default function WhatsAppFloat() {
-    const number = "919876543210";
+    const [number, setNumber] = useState("917710661100");
+    useEffect(() => {
+        fetchContactInfo().then((d) => { if (d?.whatsapp_number) setNumber(d.whatsapp_number); }).catch(() => {});
+    }, []);
     const message = encodeURIComponent("Hi Game On India! I'd like to know more.");
     return (
         <a

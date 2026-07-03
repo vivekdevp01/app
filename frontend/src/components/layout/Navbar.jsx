@@ -1,11 +1,11 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, Zap, MapPin, ChevronDown } from "lucide-react";
+import { Menu, X, MapPin, ChevronDown } from "lucide-react";
+import { LOGO_URL } from "@/lib/api";
 
 const links = [
     { to: "/", label: "Home" },
     { to: "/games", label: "Games" },
-    { to: "/packages", label: "Packages" },
     { to: "/offers", label: "Offers" },
     { to: "/franchise", label: "Franchise" },
     { to: "/contact", label: "Contact" },
@@ -53,15 +53,7 @@ export default function Navbar() {
         >
             <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
                 <Link to="/" data-testid="navbar-logo" className="flex items-center gap-2 group">
-                    <div className="w-10 h-10 rounded-full bg-brand-magenta flex items-center justify-center glow-pink group-hover:scale-110 transition-transform">
-                        <Zap className="w-5 h-5 text-white" strokeWidth={2.5} />
-                    </div>
-                    <div className="font-display font-black text-lg tracking-tight leading-none">
-                        GAME ON
-                        <div className="text-[10px] tracking-[0.35em] text-brand-cyan font-medium mt-0.5">
-                            INDIA
-                        </div>
-                    </div>
+                    <img src={LOGO_URL} alt="Game On India" className="h-12 md:h-14 w-auto object-contain drop-shadow-[0_0_18px_rgba(255,0,85,0.35)] group-hover:scale-105 transition-transform" />
                 </Link>
 
                 <nav className="hidden lg:flex items-center gap-1">
@@ -124,11 +116,7 @@ export default function Navbar() {
                         )}
                     </div>
 
-                    <Link
-                        to="/booking"
-                        data-testid="navbar-book-now-btn"
-                        className="goi-btn-primary text-sm hidden sm:inline-flex"
-                    >
+                    <Link to="/booking" data-testid="navbar-book-now-btn" className="goi-btn-primary text-sm hidden sm:inline-flex">
                         Book Now
                     </Link>
                     <button
@@ -165,22 +153,12 @@ export default function Navbar() {
                                 key={l.to}
                                 to={l.to}
                                 data-testid={`mobile-nav-link-${l.label.toLowerCase()}`}
-                                className={({ isActive }) =>
-                                    `px-4 py-3 rounded-lg text-base font-medium ${
-                                        isActive
-                                            ? "text-brand-cyan bg-white/5"
-                                            : "text-white/80 hover:bg-white/5"
-                                    }`
-                                }
+                                className={({ isActive }) => `px-4 py-3 rounded-lg text-base font-medium ${isActive ? "text-brand-cyan bg-white/5" : "text-white/80 hover:bg-white/5"}`}
                             >
                                 {l.label}
                             </NavLink>
                         ))}
-                        <Link
-                            to="/booking"
-                            data-testid="mobile-nav-book-now-btn"
-                            className="goi-btn-primary mt-4 justify-center"
-                        >
+                        <Link to="/booking" data-testid="mobile-nav-book-now-btn" className="goi-btn-primary mt-4 justify-center">
                             Book Now
                         </Link>
                     </nav>

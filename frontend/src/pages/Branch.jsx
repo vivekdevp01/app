@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { MapPin, Phone, Mail, Clock, Navigation, MessageCircle, Star, Car, Sparkles, Gift, ChevronDown } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Navigation, MessageCircle, Star, Car, Gift, ChevronDown, CreditCard } from "lucide-react";
 import { fetchBranch } from "@/lib/api";
 
 function isOpenNow(open, close) {
@@ -60,6 +60,7 @@ export default function Branch() {
                 <div className="max-w-7xl mx-auto px-6 md:px-10 flex gap-2 overflow-x-auto">
                     {[
                         { k: "overview", l: "Overview" },
+                        { k: "cards", l: "Card Offers" },
                         { k: "games", l: "Games" },
                         { k: "gallery", l: "Gallery" },
                         { k: "offers", l: "Offers" },
@@ -99,7 +100,7 @@ export default function Branch() {
                                 <div className="goi-overline mb-4">Contact</div>
                                 <ul className="space-y-4 text-sm">
                                     <li className="flex gap-3"><MapPin className="w-5 h-5 text-brand-magenta shrink-0" /><span className="text-white/80" data-testid="branch-address">{branch.address}</span></li>
-                                    <li className="flex gap-3 items-center"><Phone className="w-5 h-5 text-brand-magenta shrink-0" /><a href={`tel:${branch.phone}`} className="text-white/80 hover:text-brand-cyan" data-testid="branch-phone">{branch.phone}</a></li>
+                                    <li className="flex gap-3 items-center"><Phone className="w-5 h-5 text-brand-magenta shrink-0" /><a href={`tel:${branch.phone.replace(/\s/g, "")}`} className="text-white/80 hover:text-brand-cyan" data-testid="branch-phone">{branch.phone}</a></li>
                                     <li className="flex gap-3 items-center"><Mail className="w-5 h-5 text-brand-magenta shrink-0" /><a href={`mailto:${branch.email}`} className="text-white/80 hover:text-brand-cyan">{branch.email}</a></li>
                                     <li className="flex gap-3"><Car className="w-5 h-5 text-brand-magenta shrink-0" /><span className="text-white/80">{branch.parking}</span></li>
                                 </ul>
@@ -108,10 +109,50 @@ export default function Branch() {
                     </div>
                 )}
 
+                {tab === "cards" && (
+                    <div data-testid="branch-card-offers-section">
+                        <div className="mb-8">
+                            <div className="goi-overline mb-3 flex items-center gap-2"><CreditCard className="w-3.5 h-3.5" /> Recharge & Play</div>
+                            <h3 className="font-display font-bold text-3xl mb-2">Card Offers</h3>
+                            <p className="text-white/60">Load your Game On card, get bonus points instantly. Points valid for 90 days.</p>
+                        </div>
+                        {(!branch.card_offers || branch.card_offers.length === 0) ? (
+                            <div className="text-white/50">Card offers coming soon at this branch.</div>
+                        ) : (
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                {branch.card_offers.map((c, i) => {
+                                    const bonus = c.points - c.card_value;
+                                    const best = i === branch.card_offers.length - 1;
+                                    return (
+                                        <div key={c.id} data-testid={`card-offer-${c.id}`} className={`goi-card rounded-2xl p-6 relative overflow-hidden ${best ? "border-brand-magenta/50 glow-pink" : ""}`}>
+                                            {best && <div className="absolute -top-3 left-6 bg-brand-magenta text-white text-[10px] tracking-widest px-3 py-1 rounded-full font-bold">BEST VALUE</div>}
+                                            <div className="absolute -right-6 -top-6 w-24 h-24 bg-brand-cyan/10 rounded-full blur-2xl" />
+                                            <div className="relative">
+                                                <div className="text-xs uppercase tracking-widest text-white/50 mb-2">Recharge</div>
+                                                <div className="font-display font-black text-3xl mb-1">₹{c.card_value.toLocaleString("en-IN")}</div>
+                                                <div className="text-sm text-white/50 mb-4">Card value</div>
+                                                <div className="h-px bg-white/10 my-4"></div>
+                                                <div className="text-xs uppercase tracking-widest text-brand-cyan mb-2">You get</div>
+                                                <div className="font-display font-bold text-2xl text-brand-cyan">{c.points.toLocaleString("en-IN")} pts</div>
+                                                {bonus > 0 && <div className="mt-1 text-xs text-brand-lime font-bold">+{bonus.toLocaleString("en-IN")} bonus</div>}
+                                                {c.bonus_note && <div className="mt-3 text-xs text-white/60">{c.bonus_note}</div>}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <Link to={`/booking?branch=${branch.slug}`} className="goi-btn-primary text-sm">Book & Recharge</Link>
+                            <a href={waLink} target="_blank" rel="noopener noreferrer" className="goi-btn-outline text-sm"><MessageCircle className="w-4 h-4" />WhatsApp us</a>
+                        </div>
+                    </div>
+                )}
+
                 {tab === "games" && (
                     <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                         {branch.games.map((g) => (
-                            <div key={g.slug} className="goi-card rounded-2xl overflow-hidden">
+                            <div key={g.id || g.slug} className="goi-card rounded-2xl overflow-hidden">
                                 <img src={g.image} alt={g.name} className="w-full h-40 object-cover" />
                                 <div className="p-5">
                                     <div className="text-xs text-brand-cyan tracking-widest uppercase mb-1">{g.category}</div>
@@ -164,9 +205,9 @@ export default function Branch() {
                             <a href="#" className="goi-btn-outline text-sm ml-auto">Write a review</a>
                         </div>
                         <div className="grid md:grid-cols-2 gap-4">
-                            {branch.testimonials.length === 0 && <div className="text-white/50">Loading reviews...</div>}
+                            {branch.testimonials.length === 0 && <div className="text-white/50">No testimonials for this city yet.</div>}
                             {branch.testimonials.map((t, i) => (
-                                <div key={i} className="goi-glass rounded-2xl p-6">
+                                <div key={t.id || i} className="goi-glass rounded-2xl p-6">
                                     <div className="flex gap-1 mb-3">
                                         {Array.from({ length: t.rating }).map((_, j) => <Star key={j} className="w-4 h-4 text-yellow-400" fill="currentColor" />)}
                                     </div>

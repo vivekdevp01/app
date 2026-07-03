@@ -1,0 +1,30 @@
+{
+  "summary": "Full backend + frontend regression for Game On India multi-part update (contact details refresh, party packages removal, card offers per branch, homepage reorder, admin CMS with JWT auth). 29/29 pytest backend cases pass. 30/30 frontend UI checks pass (home ordering, /packages -> /booking redirect, WhatsApp float number, Jalandhar Card Offers tab with all 4 cards, Zirakpur corrected address, admin login/logout/protection, all 8 admin sidebar tabs, branch editor, 16 card offer rows, and 10 public routes render).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_gameonindia_full.py",
+    "/app/backend/tests/test_health_and_regression.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Login-form data-testids in code (admin-username-input, admin-password-input, admin-login-submit-btn, admin-login-form) differ slightly from names quoted in the review request (username-input/password-input/submit-btn). Not a defect — tests updated to use the actual ids — but future task specs should reference the exact ids from AdminLogin.jsx.",
+    "Frontend AdminDashboard.jsx has an intentional missing-dep useEffect warning (mentioned by main agent). Non-blocking.",
+    "server.py PUT /api/admin/contact-info is registered after PUT /api/admin/{collection}/{item_id} — no path collision because /contact-info has only two segments, but keeping this clean and documented would prevent regressions if more admin endpoints are added later.",
+    "PublicForms only assert 201 + success; consider adding admin-side verification (GET /api/admin/submissions/*) to ensure data persisted for each form type. Current tests do this only for bookings."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_gameonindia_full.py"
+  ],
+  "success_rate": {"backend": "100% (29/29)", "frontend": "100% (30/30 UI checks across home, branch, admin, and 10 public routes)"},
+  "test_credentials": "Admin: username=Gameonindia, password=Alok@1984 (matches /app/memory/test_credentials.md and backend .env)",
+  "seed_data_creation": "Backend seeds MongoDB on startup from Python constants (SEED_BRANCHES, SEED_GAMES, SEED_OFFERS, SEED_CARD_OFFERS, SEED_UPCOMING, SEED_TESTIMONIALS, SEED_CONTACT_INFO). Verified 4 branches, 9 games, 6 offers, 16 card offers, 4 upcoming stores, 6 testimonials, and 1 global contact_info doc.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend regression suite is now at /app/backend/tests/test_gameonindia_full.py (29 tests, ~2.3s). It covers: NEW contact details per branch, /api/card-offers by branch, /api/contact-info, admin login (200/401), 401 without Bearer, /api/admin/me, branch PUT + persistence via GET, card_offers create->list->delete, contact-info PUT + persistence, submissions viewer (bookings + unknown_kind=404), and public form regressions (bookings, franchise, careers, contact) + games/offers/upcoming/testimonials. Frontend tests validated at both viewport 1920x1080 and via /admin flow. Actual admin login data-testids are `admin-username-input`, `admin-password-input`, `admin-login-submit-btn`, `admin-login-form`. Admin dashboard has `admin-dashboard`, `admin-tab-{key}` (branches/card_offers/offers/upcoming_stores/testimonials/games/contact_info/submissions), `admin-row-{coll}-{id}`, `admin-edit-{id}`, `admin-delete-{id}`, `admin-editor`, `admin-save-btn`, `admin-logout-btn`. Card offer values format as ₹1,000 style with commas — avoid literal 5000 string checks."
+}
