@@ -1,0 +1,29 @@
+{
+  "summary": "Backend regression test for K8s health probe fix. Verified GET /health on backend pod (localhost:8001) returns HTTP 200 with {\"status\":\"ok\"}. Also verified /api/health returns 404 (confirming fix is correctly at root app, not under api_router). No regression on existing /api routes: /api/ returns ok, /api/branches returns all 4 branches (jalandhar, amritsar, zirakpur, pune) with required fields, POST /api/bookings accepts a valid payload and returns 201 with booking_id. 5/5 pytest tests passed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /health via external ingress URL", "issue": "External URL https://game-on-india.preview.emergentagent.com/health returns the frontend SPA HTML (HTTP 200) instead of backend JSON. This is expected because K8s ingress routes non-/api paths to the frontend service. K8s liveness/readiness probes hit the backend pod directly on port 8001, which now correctly returns {status: ok}. No action needed if K8s probe targets the pod (not the ingress); flagging for awareness only."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_health_and_regression.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py uses deprecated @app.on_event('shutdown') — consider migrating to FastAPI lifespan context manager (non-blocking).",
+    "CORS middleware is added AFTER app.include_router — order works in FastAPI but conventionally middleware is added before routes for clarity.",
+    "No global exception handler; unhandled DB errors surface as generic 500s without structured error payloads."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_health_and_regression.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "not tested (per request)"},
+  "seed_data_creation": "One TEST_ prefixed booking inserted via POST /api/bookings during regression test (persisted in MongoDB bookings collection).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Regression suite lives at /app/backend/tests/test_health_and_regression.py. It loads REACT_APP_BACKEND_URL from /app/frontend/.env and tests both localhost:8001 (for /health, since K8s probes hit the pod directly) and the external ingress URL (for /api/* routes). Run with: cd /app && python -m pytest backend/tests/test_health_and_regression.py -v --junitxml=/app/test_reports/pytest/pytest_results.xml",
+  "rca of the issue": "Original bug: FastAPI app only exposed /api/* routes via api_router; K8s liveness/readiness probe was configured to hit /health at the root path, which returned 404. Fix: added @app.get('/health') directly on the root FastAPI app (line 28-30 of server.py) BEFORE app.include_router(api_router). Verified: curl http://localhost:8001/health returns 200 {\"status\":\"ok\"}. Existing /api/* routes remain unaffected (regression tests pass)."
+}

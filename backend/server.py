@@ -25,6 +25,11 @@ app = FastAPI(title="Game On India API")
 api_router = APIRouter(prefix="/api")
 
 
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+
 def _iso_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
