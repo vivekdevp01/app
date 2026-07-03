@@ -1,0 +1,182 @@
+{
+  "theme_and_archetype": {
+    "domain": "Entertainment & Gaming (Family Entertainment Center)",
+    "theme": "DARK",
+    "archetype": "Blend of Archetype 7 (Electric & Neon) and Archetype 5 (Luxury)",
+    "mood": "Exciting, premium, immersive, high-energy yet sophisticated, avoiding childish aesthetics."
+  },
+  "colors": {
+    "background": {
+      "default": "#050505",
+      "surface": "#0F0F11",
+      "glass": "rgba(15, 15, 17, 0.6)"
+    },
+    "brand": {
+      "primary": "#FF0055",
+      "secondary": "#00F0FF",
+      "accent": "#39FF14"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A",
+      "inverse": "#050505"
+    },
+    "border": {
+      "subtle": "rgba(255, 255, 255, 0.05)",
+      "strong": "rgba(255, 255, 255, 0.15)",
+      "glow": "rgba(255, 0, 85, 0.5)"
+    },
+    "usage_rules": {
+      "gradients": "Avoid generic purple-to-white or cheap gradients. Use targeted radial gradients for glows behind cards to simulate neon reflections.",
+      "contrast": "Ensure minimum 4.5:1 for body text. All CTAs must use primary/secondary with inverse text for maximum visibility.",
+      "hover_states": "Hover states should increase brightness and add a drop-shadow glow of the respective color."
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Unbounded",
+      "body": "Manrope",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tighter font-black uppercase",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-bold",
+      "h3": "text-2xl sm:text-3xl tracking-tight font-semibold",
+      "h4": "text-xl font-medium",
+      "body_large": "text-lg leading-relaxed text-zinc-300",
+      "body_base": "text-base leading-relaxed text-zinc-400",
+      "body_small": "text-sm text-zinc-500",
+      "overline": "text-xs tracking-[0.2em] uppercase text-cyan-400 font-bold"
+    },
+    "rules": {
+      "headings": "Never center headings unless explicitly required by an asymmetrical balance. Left-align for dynamic tension.",
+      "banned_fonts": ["Inter", "Roboto", "Open Sans", "Space Grotesk"]
+    }
+  },
+  "spacing_and_layout": {
+    "grid_system": {
+      "marketing": "Mode A (Tetris Grid) - grid-cols-1 md:grid-cols-8 lg:grid-cols-12 with wide gaps (gap-8). Use asymmetrical spans for game galleries.",
+      "booking": "Mode B (Control Room Grid) - strict dense grids for booking forms and branch locators."
+    },
+    "padding": {
+      "section": "py-24 md:py-32",
+      "container": "px-6 md:px-12 lg:px-24",
+      "card_internal": "p-8 md:p-10"
+    },
+    "alignment": "Optical alignment over geometrical. Left-aligned layouts preferred for a modern, edgy feel."
+  },
+  "components_and_surfaces": {
+    "surfaces": {
+      "glassmorphism": "Used for sticky headers and floating booking widgets. bg-black/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)].",
+      "cards": "Solid dark surfaces (bg-[#0F0F11]) with a 1px subtle border (border-white/5). Hover state adds a 'Tracing Beam' neon border or an inner glow.",
+      "hero_overlay": "bg-gradient-to-r from-black/80 via-black/40 to-transparent to ensure text readability without killing the background visual."
+    },
+    "shadcn_overrides": {
+      "buttons": "Strip vercel-like borders. Use sharp edges or slight rounding (rounded-md). Primary buttons should be solid Electric Magenta with a subtle drop shadow.",
+      "inputs": "bg-[#0F0F11] border-white/10 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400.",
+      "dialogs": "bg-[#0F0F11] border border-white/10 backdrop-blur-2xl."
+    }
+  },
+  "motion_and_interaction": {
+    "libraries": ["framer-motion", "lenis"],
+    "scroll": "MANDATORY use of Lenis for smooth momentum scrolling.",
+    "animations": {
+      "entrances": "Staggered fade-up and slight scale-in for grid items (Games, Packages).",
+      "hover": "Cards slightly lift (-translate-y-1) and reveal a neon glow shadow.",
+      "micro_interactions": "Custom cursor (optional, subtle neon dot), magnetic buttons for primary CTAs."
+    }
+  },
+  "media_and_assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Clean, thin stroke, occasionally tinted with neon accents."
+    },
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1558271697-dd9f331ca8b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxhcmNhZGUlMjBuZW9uJTIwZ2FtaW5nfGVufDB8fHx8MTc4MzA0NjQzMHww&ixlib=rb-4.1.0&q=85",
+        "category": "hero_background",
+        "description": "Assorted arcade machines in a neon-lit room. Use with heavy dark overlay."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1511512578047-dfb367046420?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxhcmNhZGUlMjBuZW9uJTIwZ2FtaW5nfGVufDB8fHx8MTc4MzA0NjQzMHww&ixlib=rb-4.1.0&q=85",
+        "category": "gallery_arcade",
+        "description": "Gaming room with arcade machines."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1546443046-ed1ce6ffd1ab?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxhcmNhZGUlMjBuZW9uJTIwZ2FtaW5nfGVufDB8fHx8MTc4MzA0NjQzMHww&ixlib=rb-4.1.0&q=85",
+        "category": "feature_highlight",
+        "description": "Red Game On LED signage."
+      },
+      {
+        "url": "https://images.pexels.com/photos/9821845/pexels-photo-9821845.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "gallery_bowling",
+        "description": "Family having fun at a bowling alley."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1553190920-a9c7432283e6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHxmYW1pbHklMjBib3dsaW5nfGVufDB8fHx8MTc4MzA0NjQzMHww&ixlib=rb-4.1.0&q=85",
+        "category": "gallery_bowling_action",
+        "description": "Person playing bowling."
+      },
+      {
+        "url": "https://images.pexels.com/photos/7773729/pexels-photo-7773729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "gallery_vr",
+        "description": "Man playing immersive VR game."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1563089145-599997674d42?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwzfHxuZW9uJTIwYWJzdHJhY3QlMjBkYXJrfGVufDB8fHx8MTc4MzA0NjQzMXww&ixlib=rb-4.1.0&q=85",
+        "category": "texture_abstract",
+        "description": "Neon pink and purple light particles. Use as background texture overlay."
+      },
+      {
+        "url": "https://images.pexels.com/photos/29506612/pexels-photo-29506612.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "texture_abstract_lines",
+        "description": "Vibrant abstract art featuring dynamic neon light lines."
+      }
+    ],
+    "image_usage_rules": "Images must not exceed 80vh on mobile. Never use placeholder text for logos or images."
+  },
+  "page_blueprints": {
+    "Home": {
+      "sections": [
+        "Hero: Immersive slider/video background with dark gradient overlay, massive H1 (Unbounded), and dual CTAs (Book Party, View Games).",
+        "Marquee: Scrolling text of 'Game On India - Epic Fun - Neon Vibes - Level Up'.",
+        "About/Why Choose Us: Asymmetrical text and image layout. Highlighting premium experience.",
+        "Featured Games: Bento grid (Tetris Mode). 1 large hero game (VR), 2 medium (Bowling, Arcade), 2 small (Claw, Basketball).",
+        "Party Packages: Horizontal scrolling cards or staggered vertical cards displaying Silver, Gold, Platinum.",
+        "Branch Locator: Map or card-based layout for Jalandhar, Amritsar, Zirakpur, Pune.",
+        "Testimonials/Google Reviews: Glassmorphism cards with glowing borders.",
+        "Footer: Massive brand typography, dark background with subtle neon grid."
+      ]
+    },
+    "Branch_Page": {
+      "layout": "Header with branch-specific hero image. 2-column layout: Left column for live status, timings, and map; Right column for facilities, games available, and specific offers.",
+      "components": "Tabs for switching between 'Overview', 'Gallery', 'Games', and 'Reviews'."
+    },
+    "Games": {
+      "layout": "Filterable masonry or bento grid categorizing Arcade, VR, Redemption, Kids Rides, Bowling, etc. High-impact visuals with hover-to-reveal details."
+    },
+    "Packages": {
+      "layout": "Pricing table using 'Tracing Beam' effect on the recommended/Platinum package. High contrast feature comparison."
+    },
+    "Booking": {
+      "layout": "Multi-step form (Shadcn based). Dark mode inputs. Progress indicator. Summary card sticky on the right (desktop).",
+      "interaction": "Smooth transitions between steps, clear validation states using Neon Lime for success and Magenta for errors."
+    },
+    "Franchise": {
+      "layout": "Corporate yet energetic tone. Trust markers, investment details in a clean data grid, and a sleek lead capture form."
+    }
+  },
+  "testing": {
+    "attributes": "All interactive and key informational elements MUST include a `data-testid` attribute in kebab-case, role-based format (e.g., `data-testid='hero-book-now-button'`)."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the Dark Theme + Neon Luxury archetype.",
+    "Install required dependencies: framer-motion, lucide-react, @radix-ui/react-slot, clsx, tailwind-merge, @studio-freight/react-lenis.",
+    "Implement the custom font 'Unbounded' for headings and 'Manrope' for body from Google Fonts.",
+    "Do NOT use HTML native date pickers or select dropdowns; use Shadcn equivalents heavily styled for the dark theme.",
+    "Ensure the hero image has a solid bg-black/60 (or gradient) overlay so the white text is readable.",
+    "Build the Featured Games section using a CSS Grid (Bento style) with direct children and no extra wrapping divs that break the grid.",
+    "Add 'data-testid' to all buttons, links, and forms."
+  ]
+}
